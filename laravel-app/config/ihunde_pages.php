@@ -121,7 +121,7 @@ return [
             [
                 'title' => 'View the restaurant menu',
                 'paragraphs' => [
-                    'Current menu prices are shown in bold. Previous prices are shown crossed out where supplied. Please contact the lodge to confirm availability and prices before ordering.',
+                    'Menu prices are shown in UGX. Please contact the lodge to confirm availability and prices before ordering.',
                 ],
                 'menu_items' => true,
             ],

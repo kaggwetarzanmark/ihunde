@@ -2820,36 +2820,10 @@ display:inline-block;
     font-weight:500
 }
 
-.restaurant-menu-prices {
-display:flex;
-    align-items:flex-start;
-    gap:12px;
-    white-space:nowrap
-}
-
-.restaurant-menu-prices small,
-.restaurant-menu-prices strong,
-.restaurant-menu-prices del {
-display:block
-}
-
-.restaurant-menu-prices small {
-margin-bottom:2px;
-    color:var(--acct);
-    font-size:10px;
-    letter-spacing:.06em;
-    text-transform:uppercase
-}
-
-.restaurant-menu-old-price {
-color:var(--ink);
-    font-size:12px;
-    opacity:.6
-}
-
-.restaurant-menu-new-price {
+.restaurant-menu-price {
 color:var(--pri);
-    font-size:14px
+    font-size:14px;
+    white-space:nowrap
 }
 
 @media(max-width:640px) {

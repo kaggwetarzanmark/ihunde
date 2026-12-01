@@ -94,17 +94,8 @@
                                                                 <p>{{ $item['note'] }}</p>
                                                             @endif
                                                         </div>
-                                                        <div class="restaurant-menu-prices">
-                                                            @if ($item['old_price'] !== null)
-                                                                <span class="restaurant-menu-old-price">
-                                                                    <small>Old</small>
-                                                                    <del>{{ config('ihunde_menu.currency') }} {{ number_format($item['old_price']) }}</del>
-                                                                </span>
-                                                            @endif
-                                                            <span class="restaurant-menu-new-price">
-                                                                <small>New</small>
-                                                                <strong>{{ config('ihunde_menu.currency') }} {{ number_format($item['new_price']) }}</strong>
-                                                            </span>
+                                                        <div class="restaurant-menu-price">
+                                                            <strong>{{ config('ihunde_menu.currency') }} {{ number_format($item['price']) }}</strong>
                                                         </div>
                                                     </article>
                                                 @endforeach
