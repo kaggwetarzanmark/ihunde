@@ -113,22 +113,22 @@ return [
     ],
     'menus' => [
         'eyebrow' => 'Menus and meal plans',
-        'title' => 'Menus at Ihunde Farm Lodge',
+        'title' => 'Restaurant menu at Ihunde Farm Lodge',
         'meta_title' => 'Restaurant Menus | Ihunde Farm Lodge, Kiruhura',
-        'meta_description' => 'Request current restaurant menus and prices from Ihunde Farm Lodge in Kiruhura. Confirm dietary options and meal-plan inclusions before booking.',
-        'intro' => 'Restaurant menus and prices can change. Contact Ihunde Farm Lodge for the current menu rather than relying on an out-of-date copy.',
+        'meta_description' => 'Browse the restaurant menu at Ihunde Farm Lodge in Kiruhura, including breakfast, salads, African dishes and main courses with prices in UGX.',
+        'intro' => 'Browse the lodge menu by category. Prices are shown in Ugandan shillings (UGX); please confirm dish availability and current prices with the lodge.',
         'sections' => [
             [
-                'title' => 'Request current menu information',
+                'title' => 'View the restaurant menu',
                 'paragraphs' => [
-                    'Ask which dishes are currently available, whether the kitchen can accommodate your dietary needs and whether group meals need to be arranged in advance.',
-                    'If you are planning a meal around a particular time, confirm the restaurant is serving then. The published restaurant hours are 6:30 AM to 11:00 PM; please verify current service times with the lodge.',
+                    'Current menu prices are shown in bold. Previous prices are shown crossed out where supplied. Please contact the lodge to confirm availability and prices before ordering.',
                 ],
+                'menu_items' => true,
             ],
             [
                 'title' => 'Meal plans for room bookings',
                 'paragraphs' => [
-                    'The lodge has shared rates for half board and full board, but the exact meals included are not specified on this website. Ask for the inclusions, serving times and total room price for your dates.',
+                    'Half board includes breakfast and dinner. Full board includes breakfast, lunch and dinner. Confirm serving times, dietary options and the total price for your dates directly with the lodge.',
                 ],
                 'links' => [
                     ['label' => 'See current published rates', 'href' => '/rates-and-availability'],
@@ -139,215 +139,17 @@ return [
         'cta_title' => 'Request the current menu',
         'cta_text' => 'Contact the lodge for up-to-date dishes, prices and meal-plan details.',
     ],
-    'events' => [
-        'eyebrow' => 'Gather at Ihunde',
-        'title' => 'Events and gatherings in Kiruhura',
-        'meta_title' => 'Events and Gatherings | Ihunde Farm Lodge, Kiruhura',
-        'meta_description' => 'Ask Ihunde Farm Lodge in Kiruhura about hosting a wedding, conference, retreat or private gathering. Confirm dates, capacity and arrangements directly.',
-        'intro' => 'Ihunde Farm Lodge lists gardens and a conference room among its event facilities. Discuss your date, guest numbers and requirements with the lodge to find out what can be arranged.',
-        'sections' => [
-            [
-                'title' => 'Events shaped around your occasion',
-                'paragraphs' => [
-                    "The lodge's listed event options include weddings, conferences and retreats, garden celebrations and camp fire evenings. Available spaces, services and set-up depend on your event and date.",
-                    'Guest capacity, equipment, catering, accommodation blocks and event pricing are not published here. Ask the lodge to confirm each item in writing before making plans.',
-                ],
-                'links' => [
-                    ['label' => 'Wedding enquiries', 'href' => '/weddings'],
-                    ['label' => 'Conference and retreat enquiries', 'href' => '/conferences-and-retreats'],
-                    ['label' => 'Explore the gardens', 'href' => '/party-gardens'],
-                ],
-            ],
-            [
-                'title' => 'What to include in your enquiry',
-                'items' => [
-                    'Preferred date and an alternative date.',
-                    'Type of event and estimated number of guests.',
-                    'Space, seating, food and equipment requirements.',
-                    'Whether guests need accommodation.',
-                ],
-            ],
-        ],
-        'cta_title' => 'Start an event enquiry',
-        'cta_text' => 'Share your date, event type and guest estimate so the lodge can advise on the next steps.',
-    ],
-    'weddings' => [
-        'eyebrow' => 'Weddings and celebrations',
-        'title' => 'Wedding venue enquiries in Kiruhura',
-        'meta_title' => 'Wedding Venue in Kiruhura | Ihunde Farm Lodge',
-        'meta_description' => 'Explore wedding and celebration enquiries at Ihunde Farm Lodge in Kiruhura. Ask about garden availability, guest capacity, catering and current rates.',
-        'intro' => 'Ihunde Farm Lodge lists party gardens for weddings and celebrations. Contact the lodge to discuss whether the gardens suit your date, guest numbers and plans.',
-        'sections' => [
-            [
-                'title' => 'Plan the details with the lodge',
-                'paragraphs' => [
-                    'Every event is different. Ask about the available space, weather contingency, seating, sound arrangements, catering, parking and any accommodation options. These details and guest capacity must be confirmed directly for your event.',
-                ],
-            ],
-            [
-                'title' => 'Make an informed venue enquiry',
-                'items' => [
-                    'Your preferred date and the time you expect to use the venue.',
-                    'Approximate guest count and ceremony or reception layout.',
-                    'Whether you need catering, décor, equipment or accommodation.',
-                    'A written breakdown of venue hire and any additional costs.',
-                ],
-                'links' => [
-                    ['label' => 'See all event options', 'href' => '/events'],
-                    ['label' => 'View the party gardens page', 'href' => '/party-gardens'],
-                ],
-            ],
-        ],
-        'cta_title' => 'Discuss your wedding date',
-        'cta_text' => 'Contact Ihunde Farm Lodge with your date and guest estimate to ask about availability.',
-    ],
-    'conferences-and-retreats' => [
-        'eyebrow' => 'Meetings and retreats',
-        'title' => 'Conference venue in Kiruhura',
-        'meta_title' => 'Conference Venue in Kiruhura | Ihunde Farm Lodge',
-        'meta_description' => 'Ask Ihunde Farm Lodge in Kiruhura about conference and retreat space, seating, equipment, meals, accommodation and current venue rates.',
-        'intro' => 'The lodge lists a conference room for workshops, trainings and private retreats. Contact the team to confirm the room set-up and facilities available for your dates.',
-        'sections' => [
-            [
-                'title' => 'A practical venue enquiry',
-                'paragraphs' => [
-                    'Tell the lodge whether you are planning a meeting, training, workshop or retreat. Ask about capacity in your preferred layout, presentation equipment, internet access, refreshments, meals and power arrangements instead of assuming they are included.',
-                ],
-            ],
-            [
-                'title' => 'Plan accommodation alongside your event',
-                'paragraphs' => [
-                    'Single and double rooms are listed at UGX 200,000 per guest per night, with a maximum of two guests per room. Ask about availability, room configuration and meal-plan inclusions if participants will stay overnight.',
-                ],
-                'links' => [
-                    ['label' => 'Compare room and meal-plan rates', 'href' => '/rates-and-availability'],
-                    ['label' => 'Other event options', 'href' => '/events'],
-                ],
-            ],
-        ],
-        'cta_title' => 'Request conference details',
-        'cta_text' => 'Send your date, meeting format and expected attendance to the lodge.',
-    ],
-    'party-gardens' => [
-        'eyebrow' => 'Outdoor events',
-        'title' => 'Party gardens in Kiruhura',
-        'meta_title' => 'Party Gardens in Kiruhura | Ihunde Farm Lodge',
-        'meta_description' => 'Ask Ihunde Farm Lodge about its party gardens for weddings and celebrations, including date availability, guest capacity, set-up and venue costs.',
-        'intro' => 'Ihunde Farm Lodge lists party gardens for weddings and celebrations in Kiruhura. Contact the lodge to check the available spaces and practical arrangements for your event.',
-        'sections' => [
-            [
-                'title' => 'Check the venue details before you book',
-                'paragraphs' => [
-                    'Ask about the usable event area, guest capacity, seating, weather plan, sound restrictions, catering and parking. These details can depend on the date and type of event and should be confirmed directly.',
-                ],
-            ],
-            [
-                'title' => 'Suitable for your occasion?',
-                'paragraphs' => [
-                    'Share whether you are planning a wedding, family celebration or another gathering. The lodge can advise what it can accommodate and provide a clear quote for the requested arrangements.',
-                ],
-                'links' => [
-                    ['label' => 'Wedding venue information', 'href' => '/weddings'],
-                    ['label' => 'Explore event options', 'href' => '/events'],
-                ],
-            ],
-        ],
-        'cta_title' => 'Ask about the gardens',
-        'cta_text' => 'Contact the lodge with your date and guest estimate to confirm suitability.',
-    ],
-    'camp-fire-evenings' => [
-        'eyebrow' => 'Evening gatherings',
-        'title' => 'Camp fire evenings at Ihunde Farm Lodge',
-        'meta_title' => 'Camp Fire Evenings | Ihunde Farm Lodge, Kiruhura',
-        'meta_description' => 'Ask Ihunde Farm Lodge in Kiruhura whether a camp fire evening is available for your visit, including dates, group arrangements and any additional cost.',
-        'intro' => "Camp fire evenings are listed among the lodge's gathering options. Contact the team to check whether one can be arranged during your stay or for your group.",
-        'sections' => [
-            [
-                'title' => 'Confirm timing and arrangements',
-                'paragraphs' => [
-                    'Availability, weather conditions, start times, refreshments, safety requirements and any additional charges are not published here. Ask the lodge what is included and whether advance booking is required.',
-                ],
-            ],
-            [
-                'title' => 'Planning for a group?',
-                'paragraphs' => [
-                    'Include your date, group size and any accessibility or dietary requests in your enquiry. The team can confirm whether the requested set-up is possible.',
-                ],
-                'links' => [
-                    ['label' => 'See other events at the lodge', 'href' => '/events'],
-                    ['label' => 'Check room rates', 'href' => '/rates-and-availability'],
-                ],
-            ],
-        ],
-        'cta_title' => 'Check camp fire availability',
-        'cta_text' => 'Ask the lodge whether a camp fire evening can be arranged for your dates.',
-    ],
-    'wellness' => [
-        'eyebrow' => 'Wellness',
-        'title' => 'Wellness facilities in Kiruhura',
-        'meta_title' => 'Wellness and Sauna in Kiruhura | Ihunde Farm Lodge',
-        'meta_description' => 'Contact Ihunde Farm Lodge in Kiruhura to check current sauna and steam availability, session times, access requirements and charges.',
-        'intro' => "Sauna and steam facilities are listed among the lodge's amenities. Contact Ihunde Farm Lodge to confirm what is currently operating and whether access requires an appointment.",
-        'sections' => [
-            [
-                'title' => 'Check the current wellness offering',
-                'paragraphs' => [
-                    'Opening times, session length, prices, age limits, health guidance and access for non-resident guests are not published here. Confirm these details before planning a visit.',
-                ],
-            ],
-            [
-                'title' => 'Wellness during an overnight stay',
-                'paragraphs' => [
-                    'If you are booking accommodation, ask whether wellness access is included in your room or meal plan, or charged separately. Confirm any health or accessibility requirements with the lodge.',
-                ],
-                'links' => [
-                    ['label' => 'Explore accommodation', 'href' => '/accommodation'],
-                    ['label' => 'View current rates', 'href' => '/rates-and-availability'],
-                ],
-            ],
-        ],
-        'cta_title' => 'Ask before planning a wellness visit',
-        'cta_text' => 'Contact the lodge for up-to-date information about sauna and steam access.',
-    ],
-    'offers' => [
-        'eyebrow' => 'Current rates',
-        'title' => 'Room rates and meal plans in Kiruhura',
-        'meta_title' => 'Lodge Offers and Rates | Ihunde Farm Lodge, Kiruhura',
-        'meta_description' => "See Ihunde Farm Lodge's shared rates per guest per night: UGX 200,000 for a single or double room, UGX 250,000 half board and UGX 300,000 full board.",
-        'intro' => 'The lodge has shared the following rates per guest per night. Each room accommodates a maximum of two guests; availability and meal-plan inclusions must be confirmed directly for your dates.',
-        'sections' => [
-            [
-                'title' => 'Published room and meal-plan rates',
-                'rates' => [
-                    ['name' => 'Single room', 'price' => 'UGX 200,000'],
-                    ['name' => 'Double room', 'price' => 'UGX 200,000'],
-                    ['name' => 'Half board', 'price' => 'UGX 250,000'],
-                    ['name' => 'Full board', 'price' => 'UGX 300,000'],
-                ],
-                'paragraphs' => [
-                    'Rates were shared by the lodge on 25 November 2026 and are shown per guest per night. The exact meals included in half board and full board have not been specified; confirm current rates, inclusions, taxes or any additional charges with the lodge before confirming.',
-                ],
-                'links' => [
-                    ['label' => 'Compare all rates and details', 'href' => '/rates-and-availability'],
-                    ['label' => 'View single-room details', 'href' => '/single-room'],
-                    ['label' => 'View double-room details', 'href' => '/double-room'],
-                ],
-            ],
-        ],
-        'cta_title' => 'Confirm your dates and total price',
-        'cta_text' => 'Send your preferred dates, room type and number of guests to the lodge.',
-    ],
     'about' => [
         'eyebrow' => 'About the lodge',
         'title' => 'About Ihunde Farm Lodge',
         'meta_title' => 'About Ihunde Farm Lodge | Kiruhura, Uganda',
         'meta_description' => 'Learn about Ihunde Farm Lodge in Nyakasharara, Kiruhura, Uganda, including room options, published rates and how to contact the lodge directly.',
-        'intro' => 'Ihunde Farm Lodge is located in Nyakasharara, Kiruhura, Uganda. This website shares the room types, rates and facilities currently listed by the lodge, with direct contact details for questions.',
+        'intro' => 'Ihunde Farm Lodge is located in Nyakasharara, Kiruhura, Uganda. This website shares accommodation, dining and rate information, with direct contact details for questions.',
         'sections' => [
             [
                 'title' => 'A straightforward stay in Kiruhura',
                 'paragraphs' => [
-                    'The lodge lists single and double rooms, a restaurant and bar, sauna and steam facilities, a conference room and gardens for events. Contact the lodge to verify which services are available on your dates.',
+                    'The lodge lists single and double rooms, a restaurant and bar, and a lobby lounge. Contact the lodge to verify which services are available on your dates.',
                     'The published room rate is UGX 200,000 per guest per night for either a single or double room. Half-board and full-board rates are also listed; confirm what each plan includes before booking.',
                 ],
                 'links' => [
@@ -363,14 +165,14 @@ return [
             ],
         ],
         'cta_title' => 'Speak with Ihunde Farm Lodge',
-        'cta_text' => 'Call or message the lodge for current information about a stay or event.',
+        'cta_text' => 'Call or message the lodge for current accommodation and dining information.',
     ],
     'contact' => [
         'eyebrow' => 'Contact and directions',
         'title' => 'Contact Ihunde Farm Lodge',
         'meta_title' => 'Contact Ihunde Farm Lodge | Kiruhura, Uganda',
         'meta_description' => 'Contact Ihunde Farm Lodge in Nyakasharara, Kiruhura. Call +256 790 000 040, WhatsApp +256 790 000 030 or email Ihundefarlodge@gmail.com.',
-        'intro' => 'Contact the lodge directly to confirm room availability, current rates, meal-plan details, restaurant hours, wellness access or event arrangements.',
+        'intro' => 'Contact the lodge directly to confirm room availability, current rates, meal-plan details and restaurant hours.',
         'sections' => [
             [
                 'title' => 'Reach the lodge',
@@ -396,24 +198,24 @@ return [
         'eyebrow' => 'A look around',
         'title' => 'Ihunde Farm Lodge gallery',
         'meta_title' => 'Photo Gallery | Ihunde Farm Lodge, Kiruhura',
-        'meta_description' => 'View photos of Ihunde Farm Lodge in Kiruhura, including lodge accommodation and event spaces. Contact the lodge to confirm current room details.',
-        'intro' => 'Browse a small selection of lodge photographs. Room layouts, décor and event set-ups may change; contact the lodge to confirm what is currently available.',
+        'meta_description' => 'View photos of Ihunde Farm Lodge in Kiruhura, including lodge accommodation and grounds. Contact the lodge to confirm current room details.',
+        'intro' => 'Browse a small selection of lodge photographs. Room layouts and décor may change; contact the lodge to confirm what is currently available.',
         'sections' => [
             [
                 'title' => 'Lodge photographs',
                 'gallery' => true,
                 'paragraphs' => [
-                    'For current photographs of a specific room or event layout, ask the lodge before you book.',
+                    'For current photographs of a specific room, ask the lodge before you book.',
                 ],
             ],
             [
-                'title' => 'Explore rooms and services',
+                'title' => 'Explore accommodation and dining',
                 'paragraphs' => [
-                    'Use the accommodation and service pages for current details, then contact the lodge directly with any questions about your visit.',
+                    'Use the accommodation and dining pages for current details, then contact the lodge directly with any questions about your visit.',
                 ],
                 'links' => [
                     ['label' => 'Accommodation in Kiruhura', 'href' => '/accommodation'],
-                    ['label' => 'Events and gatherings', 'href' => '/events'],
+                    ['label' => 'Dining at the lodge', 'href' => '/dining'],
                 ],
             ],
         ],
@@ -487,8 +289,8 @@ return [
         'eyebrow' => 'Explore the website',
         'title' => 'Site map',
         'meta_title' => 'Site Map | Ihunde Farm Lodge',
-        'meta_description' => 'Browse the Ihunde Farm Lodge website pages for accommodation, rates, dining, wellness, events, contact and visitor information.',
-        'intro' => 'Use this page to find information about accommodation, dining, wellness, events and contacting Ihunde Farm Lodge.',
+        'meta_description' => 'Browse the Ihunde Farm Lodge website pages for accommodation, rates, dining, booking, contact and visitor information.',
+        'intro' => 'Use this page to find information about accommodation, dining, rates and contacting Ihunde Farm Lodge.',
         'sections' => [
             [
                 'title' => 'Website pages',

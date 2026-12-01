@@ -8,9 +8,8 @@
         <div class="wrap">
             <div class="txt">
                 <h1>Ihunde Farm Lodge in Kiruhura</h1>
-                <p class="lead">Explore single and double rooms, published rates, dining and event options at our lodge in Nyakasharara, Uganda.</p>
+                <p class="lead">Explore single and double rooms, published rates and dining at our lodge in Nyakasharara, Uganda.</p>
             </div>
-            <x-hotel.booking-form />
         </div>
     </div>
 
@@ -83,7 +82,7 @@
             </div>
         </section>
 
-        <section id="offers" class="offers">
+        <section id="rates" class="offers">
             <div class="wrap">
                 <x-hotel.section-heading
                     title="Room rates and meal plans"
@@ -100,28 +99,17 @@
         <section id="facilities">
             <div class="wrap">
                 <x-hotel.section-heading
-                    title="Dine, unwind, gather"
-                    description="Explore dining, wellness and event options listed by the lodge. Confirm current availability and arrangements directly."
+                    title="Services and facilities"
+                    description="Explore the lodge's dining, sauna, meeting, garden and outdoor gathering facilities. Contact the lodge to confirm availability and arrangements."
                 />
                 <div class="fac">
                     @foreach (config('ihunde.facilities') as $facility)
                         <x-hotel.facility-card :facility="$facility" />
                     @endforeach
                 </div>
-            </div>
-        </section>
-
-        <section id="events" class="ev">
-            <div class="wrap">
-                <div class="box">
-                    <h2>Celebrate with us</h2>
-                    <ul>
-                        @foreach (config('ihunde.events') as $event)
-                            <x-hotel.event-list-item :event="$event" />
-                        @endforeach
-                    </ul>
-                    <p><x-hotel.button :href="route('home') . '#contact'">Ask about an event</x-hotel.button></p>
-                </div>
+                <p class="fac-menu-link">
+                    <a class="btn o" href="{{ route('pages.menus') }}">View restaurant menu</a>
+                </p>
             </div>
         </section>
 
@@ -134,7 +122,6 @@
                 <div class="tg">
                     <article class="visit-card"><h3>Confirm your room</h3><p>Share your dates and guest count to check availability, bed set-up and the current total price.</p><a href="{{ route('pages.accommodation') }}">Explore accommodation</a></article>
                     <article class="visit-card"><h3>Ask about meal plans</h3><p>Half-board and full-board rates are listed. Ask which meals, serving times and dietary options are included.</p><a href="{{ route('pages.rates-and-availability') }}">View rates</a></article>
-                    <article class="visit-card"><h3>Plan an event</h3><p>Contact the lodge with your date, event type and estimated attendance to discuss arrangements.</p><a href="{{ route('pages.events') }}">Explore events</a></article>
                 </div>
             </div>
         </section>
@@ -157,7 +144,7 @@
             <div class="wrap">
                 <x-hotel.section-heading
                     title="Plan your stay"
-                    description="Call or message us to ask about rates, availability and event arrangements."
+                    description="Call or message us to ask about rates, availability and dining."
                 />
                 <p>
                     <x-hotel.button :href="config('ihunde.contact.phone_href')">

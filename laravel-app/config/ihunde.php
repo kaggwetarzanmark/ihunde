@@ -26,9 +26,6 @@ return [
     'navigation' => [
         ['label' => 'Accommodation', 'href' => '/accommodation', 'children' => []],
         ['label' => 'Dining', 'href' => '/dining', 'children' => []],
-        ['label' => 'Wellness', 'href' => '/wellness', 'children' => []],
-        ['label' => 'Events', 'href' => '/events', 'children' => []],
-        ['label' => 'Offers', 'href' => '/offers', 'children' => []],
         ['label' => 'About', 'href' => '/about', 'children' => []],
         ['label' => 'Contact', 'href' => '/contact', 'children' => []],
     ],
@@ -36,9 +33,6 @@ return [
     'mobile_navigation' => [
         ['label' => 'Accommodation', 'href' => '/accommodation', 'children' => []],
         ['label' => 'Dining', 'href' => '/dining', 'children' => []],
-        ['label' => 'Wellness', 'href' => '/wellness', 'children' => []],
-        ['label' => 'Events', 'href' => '/events', 'children' => []],
-        ['label' => 'Offers', 'href' => '/offers', 'children' => []],
         ['label' => 'Gallery', 'href' => '/gallery', 'children' => []],
         ['label' => 'About', 'href' => '/about', 'children' => []],
         ['label' => 'Contact', 'href' => '/contact', 'children' => []],
@@ -152,42 +146,24 @@ return [
             'icon' => 'fork',
         ],
         [
-            'name' => 'Sauna and steam',
-            'description' => 'Confirm availability, session times and access directly with the lodge.',
-            'icon' => 'spa',
-        ],
-        [
             'name' => 'Lobby lounge',
             'description' => 'Contact the lodge to confirm current lounge access and arrangements.',
             'icon' => 'sofa',
         ],
         [
+            'name' => 'Sauna and steam',
+            'description' => 'Ask the lodge to confirm current availability, session times and access arrangements.',
+            'icon' => 'spa',
+        ],
+        [
             'name' => 'Conference room',
-            'description' => 'Ask about room set-up, equipment, capacity and current venue rates.',
+            'description' => 'Ask about room set-up, equipment, capacity and current venue arrangements.',
             'icon' => 'users',
         ],
         [
             'name' => 'Party gardens',
-            'description' => 'Enquire about date availability, guest capacity and event arrangements.',
+            'description' => 'Enquire about garden availability, guest capacity and event arrangements.',
             'icon' => 'tree',
-        ],
-        [
-            'name' => 'Camp fire evenings',
-            'description' => 'Ask whether a camp fire can be arranged during your visit.',
-            'icon' => 'fire',
-        ],
-    ],
-
-    'events' => [
-        [
-            'name' => 'Weddings and parties',
-            'description' => 'Ask about garden availability, catering options and event pricing.',
-            'icon' => 'tree',
-        ],
-        [
-            'name' => 'Conferences',
-            'description' => 'Enquire about conference room set-up and accommodation for attendees.',
-            'icon' => 'users',
         ],
         [
             'name' => 'Camp fire evenings',
@@ -197,14 +173,6 @@ return [
     ],
 
     'testimonials' => [
-        [
-            'quote' => 'A quiet, beautiful place. The room was spotless and the sauna was exactly what we needed after the drive.',
-            'guest' => 'Amina K., Kampala',
-        ],
-        [
-            'quote' => 'We held our team retreat here. The conference room, the meals and the camp fire evening were perfect.',
-            'guest' => 'Daniel M., Mbarara',
-        ],
         [
             'quote' => 'The room was comfortable, and the staff could not do enough for us.',
             'guest' => 'Sarah N., Entebbe',
@@ -221,12 +189,12 @@ return [
             'answer' => 'The listed rates are UGX 250,000 for half board and UGX 300,000 for full board per guest per night. Ask which meals are included before choosing a plan.',
         ],
         [
-            'question' => 'Can I book a room on this website?',
-            'answer' => 'The enquiry form estimates the stay in your browser and opens a prefilled WhatsApp message. It does not check live availability or confirm a reservation; the lodge must confirm your dates directly.',
+            'question' => 'What is included in each meal plan?',
+            'answer' => 'Half board includes breakfast and dinner. Full board includes breakfast, lunch and dinner. Confirm current meal arrangements directly with the lodge.',
         ],
         [
-            'question' => 'What is included in each meal plan?',
-            'answer' => 'The exact meals included are not specified here. Contact the lodge to confirm inclusions, serving times and any dietary options.',
+            'question' => 'Can I book a room on this website?',
+            'answer' => 'The enquiry form estimates the stay in your browser and opens a prefilled WhatsApp message. It does not check live availability or confirm a reservation; the lodge must confirm your dates directly.',
         ],
         [
             'question' => 'Where is Ihunde Farm Lodge?',
@@ -238,36 +206,21 @@ return [
         'explore' => [
             ['label' => 'Accommodation', 'href' => '/accommodation'],
             ['label' => 'Dining', 'href' => '/dining'],
-            ['label' => 'Wellness', 'href' => '/wellness'],
-            ['label' => 'Events', 'href' => '/events'],
-            ['label' => 'Offers', 'href' => '/offers'],
+            ['label' => 'Restaurant menu', 'href' => '/menus'],
+            ['label' => 'Book a stay', 'href' => '/booking'],
             ['label' => 'Gallery', 'href' => '/gallery'],
         ],
         'pages' => [
-            ['label' => 'Dining', 'href' => '/dining'],
-            ['label' => 'Restaurant', 'href' => '/restaurant'],
-            ['label' => 'Bar and Lounge', 'href' => '/bar-and-lounge'],
-            ['label' => 'Room Service', 'href' => '/room-service'],
-            ['label' => 'Menus', 'href' => '/menus'],
             ['label' => 'Single Room', 'href' => '/single-room'],
             ['label' => 'Double Room', 'href' => '/double-room'],
             ['label' => 'Rates and Availability', 'href' => '/rates-and-availability'],
-            ['label' => 'Wellness', 'href' => '/wellness'],
-            ['label' => 'Events', 'href' => '/events'],
-            ['label' => 'Weddings', 'href' => '/weddings'],
-            ['label' => 'Conferences and Retreats', 'href' => '/conferences-and-retreats'],
-            ['label' => 'Party Gardens', 'href' => '/party-gardens'],
-            ['label' => 'Camp Fire Evenings', 'href' => '/camp-fire-evenings'],
-            ['label' => 'Offers', 'href' => '/offers'],
             ['label' => 'About', 'href' => '/about'],
-            ['label' => 'Gallery', 'href' => '/gallery'],
             ['label' => 'Contact', 'href' => '/contact'],
         ],
         'legal' => [
-            ['label' => 'Privacy', 'href' => '/privacy'],
-            ['label' => 'Terms', 'href' => '/terms'],
-            ['label' => 'Cookies', 'href' => '/cookies'],
-            ['label' => 'Sitemap', 'href' => '/sitemap'],
+            ['label' => 'Privacy information', 'href' => '/privacy'],
+            ['label' => 'Website terms', 'href' => '/terms'],
+            ['label' => 'Cookie information', 'href' => '/cookies'],
         ],
     ],
 

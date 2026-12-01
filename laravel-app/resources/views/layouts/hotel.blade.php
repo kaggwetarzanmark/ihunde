@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#FAF5F0">
-    <meta name="description" content="@yield('meta_description', 'Ihunde Farm Lodge in Nyakasharara, Kiruhura, Uganda. View room rates, dining, wellness and event information, and contact the lodge directly.')">
+    <meta name="description" content="@yield('meta_description', 'Ihunde Farm Lodge in Nyakasharara, Kiruhura, Uganda. View accommodation, room rates, dining and booking information, and contact the lodge directly.')">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ihunde Farm Lodge">
     <meta property="og:title" content="@yield('title', 'Ihunde Farm Lodge | Kiruhura, Uganda')">
-    <meta property="og:description" content="@yield('meta_description', 'Ihunde Farm Lodge in Nyakasharara, Kiruhura, Uganda. View room rates, dining, wellness and event information, and contact the lodge directly.')">
+    <meta property="og:description" content="@yield('meta_description', 'Ihunde Farm Lodge in Nyakasharara, Kiruhura, Uganda. View accommodation, room rates, dining and booking information, and contact the lodge directly.')">
     <link rel="canonical" href="{{ url()->current() }}">
     <title>@yield('title', 'Ihunde Farm Lodge | Comfort that goes beyond')</title>
     @unless (request()->routeIs('home', 'pages.*', 'cookies', 'booking'))

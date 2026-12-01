@@ -62,13 +62,6 @@ class HotelPagesTest extends TestCase
             '/bar-and-lounge',
             '/room-service',
             '/menus',
-            '/events',
-            '/weddings',
-            '/conferences-and-retreats',
-            '/party-gardens',
-            '/camp-fire-evenings',
-            '/wellness',
-            '/offers',
             '/about',
             '/contact',
             '/gallery',
@@ -119,6 +112,30 @@ class HotelPagesTest extends TestCase
             ->assertSee('exact meals included');
     }
 
+    public function test_restaurant_menu_is_available_from_home_and_shows_categories_and_prices(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('View restaurant menu')
+            ->assertSee('href="'.route('pages.menus').'"', false);
+
+        $this->get('/menus')
+            ->assertOk()
+            ->assertSee('Restaurant menu at Ihunde Farm Lodge')
+            ->assertSee('Current menu prices are shown in bold')
+            ->assertSee('Full English Breakfast')
+            ->assertSee('Full Continental Breakfast')
+            ->assertSee('UGX 35,000')
+            ->assertSee('UGX 250,000')
+            ->assertSee('may be a typo for UGX 25,000')
+            ->assertSee('Main Courses')
+            ->assertSee('Chicken')
+            ->assertSee('Beef')
+            ->assertSee('Fish')
+            ->assertSee('Vegetarian')
+            ->assertSee('Pizza');
+    }
+
     public function test_lodging_structured_data_has_a_valid_schema_context(): void
     {
         $this->get('/')
@@ -126,32 +143,74 @@ class HotelPagesTest extends TestCase
             ->assertSee('"@context":"https://schema.org"', false);
     }
 
-    public function test_booking_enquiry_is_frontend_only_and_limits_each_room_to_two_guests(): void
+    public function test_homepage_does_not_render_the_booking_form(): void
     {
-        foreach (['/', '/booking'] as $path) {
-            $this->get($path)
-                ->assertOk()
-                ->assertSee('id="guests-per-room"', false)
-                ->assertSee('<option value="1">1 guest</option>', false)
-                ->assertSee('<option value="2">2 guests</option>', false)
-                ->assertDontSee('<option value="3"', false)
-                ->assertDontSee('booking/availability', false)
-                ->assertSee('data-rate="200000"', false)
-                ->assertSee('data-rate="250000"', false)
-                ->assertSee('data-rate="300000"', false)
-                ->assertSee('Each room accommodates a maximum of two guests')
-                ->assertSee('id="booking-estimate"', false)
-                ->assertSee('Send enquiry on WhatsApp')
-                ->assertSee('not a live availability check or confirmed reservation');
-        }
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Ihunde Farm Lodge in Kiruhura')
+            ->assertDontSee('id="book"', false)
+            ->assertDontSee('booking-request-form', false);
+    }
 
+    public function test_booking_page_has_capacity_inventory_pricing_and_inline_validation_fields(): void
+    {
         $this->get('/booking')
             ->assertOk()
-            ->assertSee('Plan your stay')
+            ->assertSee('Booking preview')
             ->assertDontSee('<meta name="robots" content="noindex,follow">', false)
-            ->assertSee('name="guest_name"', false)
-            ->assertSee('name="guest_phone"', false)
-            ->assertSee('name="guest_email"', false);
+            ->assertSee('name="check_in"', false)
+            ->assertSee('name="check_out"', false)
+            ->assertSee('name="room_type"', false)
+            ->assertSee('name="guests"', false)
+            ->assertSee('name="board"', false)
+            ->assertSee('name="full_name"', false)
+            ->assertSee('name="email"', false)
+            ->assertSee('name="phone"', false)
+            ->assertSee('name="special_requests"', false)
+            ->assertDontSee('method="post"', false)
+            ->assertDontSee('name="_token"', false)
+            ->assertSee('type="button" disabled', false)
+            ->assertSee('data-capacity="1"', false)
+            ->assertSee('data-capacity="2"', false)
+            ->assertSee('data-inventory="10"', false)
+            ->assertSee('data-base-price="200000"', false)
+            ->assertSee('value="room_only"', false)
+            ->assertSee('data-extra-min="0"', false)
+            ->assertSee('No meals included')
+            ->assertSee('Breakfast and dinner')
+            ->assertSee('Breakfast, lunch and dinner')
+            ->assertSee('booking-summary-total')
+            ->assertSee('Generate preview')
+            ->assertSee('nothing is submitted and no room is reserved');
+    }
+
+    public function test_booking_preview_has_no_post_submission_route(): void
+    {
+        $this->post('/booking', ['full_name' => 'Preview Guest'])
+            ->assertStatus(405);
+    }
+
+    public function test_booking_confirmation_and_payment_placeholder_routes_render(): void
+    {
+        $this->get('/booking/confirmation')
+            ->assertOk()
+            ->assertSee('Booking preview')
+            ->assertSee('Preview only - not submitted')
+            ->assertSee('no confirmation email will be sent')
+            ->assertSee('Preview pay-later option')
+            ->assertSee('Preview PesaPal option');
+
+        $this->get('/booking/payment/later')
+            ->assertOk()
+            ->assertSee('Pay-later option preview')
+            ->assertSee('Payment is not available')
+            ->assertSee('No payment is attempted or collected');
+
+        $this->get('/booking/payment/pesapal')
+            ->assertOk()
+            ->assertSee('PesaPal payment preview')
+            ->assertSee('Payment is not available')
+            ->assertSee('No payment is attempted or collected');
     }
 
     public function test_design_system_preview_renders(): void
@@ -190,6 +249,77 @@ class HotelPagesTest extends TestCase
                 $this->assertStringStartsWith('/', $item['href']);
             }
         }
+    }
+
+    public function test_retired_pages_are_removed_and_homepage_lists_lodge_services(): void
+    {
+        $removedPages = [
+            'wellness',
+            'offers',
+            'events',
+            'weddings',
+            'conferences-and-retreats',
+            'party-gardens',
+            'camp-fire-evenings',
+        ];
+
+        foreach ($removedPages as $slug) {
+            $this->get("/{$slug}")->assertNotFound();
+            $this->assertArrayNotHasKey($slug, config('ihunde_pages'));
+        }
+
+        foreach (['navigation', 'mobile_navigation', 'footer_links.explore', 'footer_links.pages'] as $menu) {
+            $items = config("ihunde.{$menu}");
+            $hrefs = array_column($items, 'href');
+
+            foreach ($removedPages as $slug) {
+                $this->assertNotContains("/{$slug}", $hrefs);
+            }
+        }
+
+        $this->assertSame(
+            [
+                '/single-room',
+                '/double-room',
+                '/rates-and-availability',
+                '/about',
+                '/contact',
+            ],
+            array_column(config('ihunde.footer_links.pages'), 'href'),
+        );
+
+        $this->assertSame(
+            ['/privacy', '/terms', '/cookies'],
+            array_column(config('ihunde.footer_links.legal'), 'href'),
+        );
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<h4>Legal</h4>', false)
+            ->assertSee('Privacy information')
+            ->assertSee('Website terms')
+            ->assertSee('Cookie information')
+            ->assertSee('href="/sitemap"', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('Celebrate with us')
+            ->assertDontSee('Plan an event')
+            ->assertDontSee('team retreat')
+            ->assertDontSee('href="/offers"', false)
+            ->assertDontSee('href="/events"', false)
+            ->assertSee('Sauna and steam')
+            ->assertSee('Conference room')
+            ->assertSee('Party gardens')
+            ->assertSee('Camp fire evenings')
+            ->assertSee('What is included in each meal plan?')
+            ->assertSee('Half board includes breakfast and dinner.');
+
+        $this->get('/sitemap')
+            ->assertOk()
+            ->assertDontSee('Events and gatherings')
+            ->assertDontSee('Wellness facilities')
+            ->assertDontSee('Lodge Offers and Rates');
     }
 
     public function test_non_home_pages_use_the_solid_header_by_default(): void

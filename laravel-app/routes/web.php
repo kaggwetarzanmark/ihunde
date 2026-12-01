@@ -16,6 +16,14 @@ Route::view('/double-room', 'pages.accommodation-room', [
 Route::view('/rates-and-availability', 'pages.rates-and-availability')
     ->name('pages.rates-and-availability');
 Route::view('/booking', 'pages.booking')->name('booking');
+Route::view('/booking/confirmation', 'pages.booking-confirmation')
+    ->name('booking.confirmation');
+Route::view('/booking/payment/later', 'pages.booking-payment', [
+    'paymentMethod' => 'Pay-later option preview',
+])->name('booking.payment.later');
+Route::view('/booking/payment/pesapal', 'pages.booking-payment', [
+    'paymentMethod' => 'PesaPal payment preview',
+])->name('booking.payment.pesapal');
 
 foreach (config('ihunde_pages') as $slug => $page) {
     Route::view("/{$slug}", 'pages.content', ['page' => $page])

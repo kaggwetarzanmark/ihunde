@@ -72,6 +72,50 @@
                         </div>
                     @endif
 
+                    @if (!empty($section['menu_items']))
+                        <div class="restaurant-menu">
+                            @foreach (config('ihunde_menu.categories') as $category)
+                                <section class="restaurant-menu-category {{ count($category['groups']) > 1 ? 'restaurant-menu-category-grouped' : '' }}">
+                                    <h3>{{ $category['name'] }}</h3>
+                                    <div class="restaurant-menu-groups">
+                                        @foreach ($category['groups'] as $group)
+                                            <div class="restaurant-menu-group">
+                                                @if (!empty($group['name']))
+                                                    <h4>{{ $group['name'] }}</h4>
+                                                @endif
+                                                @foreach ($group['items'] as $item)
+                                                    <article class="restaurant-menu-item">
+                                                        <div class="restaurant-menu-item-details">
+                                                            <h5>{{ $item['name'] }}</h5>
+                                                            @if (!empty($item['badge']))
+                                                                <span class="restaurant-menu-badge">{{ $item['badge'] }}</span>
+                                                            @endif
+                                                            @if (!empty($item['note']))
+                                                                <p>{{ $item['note'] }}</p>
+                                                            @endif
+                                                        </div>
+                                                        <div class="restaurant-menu-prices">
+                                                            @if ($item['old_price'] !== null)
+                                                                <span class="restaurant-menu-old-price">
+                                                                    <small>Old</small>
+                                                                    <del>{{ config('ihunde_menu.currency') }} {{ number_format($item['old_price']) }}</del>
+                                                                </span>
+                                                            @endif
+                                                            <span class="restaurant-menu-new-price">
+                                                                <small>New</small>
+                                                                <strong>{{ config('ihunde_menu.currency') }} {{ number_format($item['new_price']) }}</strong>
+                                                            </span>
+                                                        </div>
+                                                    </article>
+                                                @endforeach
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </section>
+                            @endforeach
+                        </div>
+                    @endif
+
                     @if (!empty($section['sitemap']))
                         <div class="content-sitemap">
                             <h3>Explore Ihunde Farm Lodge</h3>
